@@ -27,58 +27,69 @@
     <div class="container">
       <h1>Curriculum Vitae</h1>
       <p class="page-intro">
-        <a href="files/ChandlerJones_CV_2026.pdf">PDF version</a>. Last updated September 2026.
+        <a href="files/ChandlerJones_CV_2026.pdf">PDF version</a>. Last updated December 2026.
       </p>
-
-      <!-- The 2026 CV has no research-interests section. The line below is carried over
-           from the October 2024 version of this page, verbatim:
-
-           "Explainable Artificial Intelligence, AI for Science, Statistical Machine Learning
-            Theory, Algorithm Design and Analysis."
-
-           Rewrite or delete this section, then remove the placeholder block. -->
-      <h2>Research interests</h2>
-      <p>Coming Soon</p>
 
       <h2>Education</h2>
       <div class="cv-role">
         <h3>University of California, Berkeley</h3>
-        <div class="role-meta">2016 – 2020 · B.A., Applied Mathematics</div>
+        <div class="role-meta">BA in Applied Mathematics · 2016 – 2020</div>
       </div>
 
-      <h2>Professional experience</h2>
-
+      <h2>Independent research</h2>
       <div class="cv-role">
-        <h3>Lumafield — Data Engineer</h3>
-        <div class="role-meta">December 2025 – Present</div>
-        <p><strong>Foundation Model</strong></p>
+        <h3>COSI Data Challenge 4</h3>
+        <div class="role-meta">2026 – Present</div>
+        <p><strong>Gamma-Ray Burst Detection</strong></p>
         <ul>
-          <li>Fine-tuning and testing various neural autoencoders on 2-dimensional radiograph and CT data and 3-dimensional CT reconstruction volumes.</li>
-          <li>Determining viability of each encoder on industrial CT data through linear probing and cluster visualization.</li>
-          <li>Developing a 3D anomaly detection method, extending an existing open-source 2-dimensional framework.</li>
+          <li>Built a gamma-ray burst trigger pipeline for NASA's Compton Spectrometer and Imager (COSI) on 14 weeks of simulated Compton Data Space events, millions of photon interactions in total</li>
+          <li>Adapted two gross-count detectors from radiological anomaly detection, a robust median/MAD count-rate test and an EWMA k-sigma filter, run over 0.25 to 8 s integration timescales and calibrated to one false alarm per day</li>
+          <li>Designed an injection study using MEGAlib Monte Carlo burst simulations, binomially thinned to span a range of SNR; on 880 held-out injections the detectors reach 50% detection at SNR 6.2 and 5.4 and recover 16 and 15 of the 18 real DC4 transients</li>
+          <li>Presented results to COSI scientists Dr. John Tomsick and Dr. Andreas Zoglauer (UC Berkeley SSL) and used their feedback to shape the evaluation</li>
         </ul>
-        <p><strong>Automated GD&amp;T</strong></p>
+        <p><strong>Ongoing Work</strong></p>
         <ul>
-          <li>Developing test suites for algorithmic primitive surface extraction.</li>
-          <li>Developing metrics and visualization methods for tracking algorithm performance across iterations.</li>
-          <li>Implementing explainability methods for algorithm results.</li>
+          <li>Developing an all-sky spatiotemporal transient search using backprojected sky images</li>
+          <li>Developing a transformer network over Compton cones for joint burst detection and localization, trained on cosipy/MEGAlib simulations</li>
         </ul>
       </div>
 
+      <h2>Research experience</h2>
       <div class="cv-role">
         <h3>Lawrence Berkeley National Lab — Scientific Engineering Associate</h3>
         <div class="role-meta">July 2022 – December 2025</div>
         <p><strong>Adaptive NMF</strong></p>
         <ul>
-          <li>Used non-negative matrix factorization to model gamma-ray background and to detect and identify external radiation sources.</li>
-          <li>Developed and integrated subroutines to increase overall accuracy.</li>
-          <li>Deployed the algorithm on a physical detector platform for field use.</li>
+          <li>Led development of Adaptive NMF, a real-time framework that uses non-negative matrix factorization to model gamma-ray background and detect and identify radiation sources (first author, IEEE TNS 2025)</li>
+          <li>Deployed the algorithm on a physical detector platform for real-time field measurements</li>
         </ul>
         <p><strong>Radiological Anomaly Detection and Identification (RADAI)</strong></p>
         <ul>
-          <li>Tested a Monte-Carlo simulated urban gamma-ray radiation search dataset for algorithm development and benchmarking.</li>
-          <li>Trained transformer-based and convolutional neural networks for gamma-ray spectroscopic anomaly detection.</li>
-          <li>Explained predictions of neural networks.</li>
+          <li>Benchmarked detection and identification algorithms on RADAI, a large Monte Carlo simulated urban gamma-ray search dataset (IEEE TNS 2026)</li>
+          <li>Trained neural networks for gamma-ray spectroscopic anomaly detection</li>
+        </ul>
+        <p><strong>Neural Network Interpretability Study</strong></p>
+        <ul>
+          <li>Trained fully-connected and convolutional neural networks for gamma-ray spectroscopic anomaly detection</li>
+          <li>Interpreted network predictions with SHAP-based explainability methods (PLOS ONE 2023)</li>
+        </ul>
+      </div>
+
+      <h2>Professional experience</h2>
+      <div class="cv-role">
+        <h3>Lumafield — Data Engineer</h3>
+        <div class="role-meta">December 2025 – Present</div>
+        <p><strong>Foundation Model</strong></p>
+        <ul>
+          <li>Fine-tuning and testing vision models on terabytes of 2-dimensional radiograph and CT data and 3-dimensional CT reconstruction volumes</li>
+          <li>Determining viability of each model on industrial CT data against a Vision Transformer baseline</li>
+          <li>Developing a 3D anomaly detection method for CT reconstruction volumes</li>
+        </ul>
+        <p><strong>Automated Geometric Dimensioning and Tolerancing</strong></p>
+        <ul>
+          <li>Developing test suites for algorithmic primitive surface extraction</li>
+          <li>Developing metrics and visualization methods for tracking algorithm performance across iterations</li>
+          <li>Implementing explainability methods for algorithm results</li>
         </ul>
       </div>
 
@@ -87,70 +98,117 @@
         <div class="role-meta">July 2020 – March 2022</div>
         <p><strong>Algorithms Team</strong></p>
         <ul>
-          <li>Researched and developed neural network-based methods for object detection in low-resolution, time-series images.</li>
-          <li>Developed a transformer-based GAN for generation of realistic low-resolution thermal image data.</li>
-          <li>Designed efficient algorithms to increase the accuracy of existing detection methods.</li>
+          <li>Researched and developed neural network-based methods for object detection in low-resolution, time-series images</li>
+          <li>Developed a transformer-based GAN for generation of realistic low-resolution thermal image data</li>
+          <li>Designed efficient algorithms to increase the accuracy of existing detection methods</li>
         </ul>
         <p><strong>Backend Team</strong></p>
         <ul>
-          <li>Designed and implemented a REST API from scratch (Amazon CDK).</li>
-          <li>Developed internal GUIs for data labeling and data replay.</li>
+          <li>Designed and implemented a REST API from scratch (Amazon CDK)</li>
+          <li>Developed internal GUIs for data labeling and data replay</li>
         </ul>
       </div>
+
+      <h2>Selected publications</h2>
+      <ul class="pubs">
+        <li>
+          <span class="pub-title">RADAI: A Large-Scale Realistic Dataset for Radiation Detection Algorithm Development</span><br />
+          J.M. Ghawaly Jr., D.E. Archer, A.D. Nicholson, D.E. Peplow, N.J. Prins, T.H.Y. Joshi, M.S. Bandstra, <span class="me">A.C. Jones</span>, B.J. Quiter, A.C. Nachtsheim<br />
+          9 April 2026, IEEE TNS, <a href="https://doi.org/10.1109/TNS.2026.3682654">10.1109/TNS.2026.3682654</a>
+        </li>
+        <li>
+          <span class="pub-title">Real-Time, Adaptive Radiological Anomaly Detection and Isotope Identification using Non-negative Matrix Factorization</span><br />
+          <span class="me">A.C. Jones</span>, M.S. Bandstra, S. Faaland, Y. Lai, N. Abgrall, S. Suchyta, R.J. Cooper<br />
+          3 October 2025, IEEE TNS, <a href="https://doi.org/10.1109/TNS.2025.3617856">10.1109/TNS.2025.3617856</a>
+        </li>
+        <li>
+          <span class="pub-title">Threat Sources for Creating Synthetic Urban Search Data</span><br />
+          D.E. Peplow, D.E. Archer, A.D. Nicholson, N.J. Prins, M.S. Bandstra, <span class="me">A.C. Jones</span>, B.J. Quiter, A.C. Nachtsheim, J.M. Ghawaly Jr.<br />
+          1 February 2024, ORNL Technical Report <a href="https://doi.org/10.2172/2369217">https://doi.org/10.2172/2369217</a>
+        </li>
+        <li>
+          <span class="pub-title">Explaining machine-learning models for gamma-ray detection and identification</span><br />
+          M.S. Bandstra, J.C. Curtis, J.M. Ghawaly Jr, <span class="me">A.C. Jones</span>, T.H.Y. Joshi<br />
+          20 June 2023, PLOS ONE 18(6): e0286829. <a href="https://doi.org/10.1371/journal.pone.0286829">doi.org/10.1371/journal.pone.0286829</a>
+        </li>
+      </ul>
+
+      <h2>Conference presentations</h2>
+      <ul class="pubs">
+        <li>
+          <span class="pub-title">Semantically-constrained radiation mapping for environmental remediation</span><br />
+          J. Vavrek, <span class="me">A.C. Jones</span>, M. Bandstra, V. Negut, K. Kohler, D. Sirkis, B. Quiter<br />
+          24 July 2025, IEEE SORMA West
+        </li>
+        <li>
+          <span class="pub-title">Real-Time, Adaptive Radiological Anomaly Detection and Isotope Identification using Non-negative Matrix Factorization</span><br />
+          <span class="me">A.C. Jones</span>, M.S. Bandstra, S. Faaland, Y. Lai, N. Abgrall, S. Suchyta, R.J. Cooper<br />
+          22 July 2025, IEEE SORMA West
+        </li>
+        <li>
+          <span class="pub-title">An Adaptive Approach to Spectroscopic Anomaly Detection and Isotope Identification</span><br />
+          <span class="me">A.C. Jones</span>, M.S. Bandstra, S. Faaland, Y. Lai, R.J. Cooper<br />
+          9 November 2023, IEEE Nuclear Science Symposium and Medical Imaging Conference
+        </li>
+        <li>
+          <span class="pub-title">Characterizing the Performance of Spectroscopic Anomaly Detection and Identification Algorithms with a Synthetic Urban Search Dataset</span><br />
+          <span class="me">A.C. Jones</span>, M.S. Bandstra, J.M. Ghawaly, Jr., Y.S. Lai, T.H.Y. Joshi, B.J. Quiter<br />
+          6 November 2023, IEEE Nuclear Science Symposium and Medical Imaging Conference
+        </li>
+        <li>
+          <span class="pub-title">Modeling the Performance of Gamma-ray Source Detection and Identification Algorithms using Spectral Distinctiveness and Similarity Metrics</span><br />
+          M.S. Bandstra, D.E. Archer, J.D. Daughhetee, J.M. Ghawaly, Jr., <span class="me">A.C. Jones</span>, T.H.Y. Joshi, A. Nachtsheim, A.D. Nicholson, D.E. Peplow, N. Prins, B.J. Quiter<br />
+          6 November 2023, IEEE Nuclear Science Symposium and Medical Imaging Conference
+        </li>
+        <li>
+          <span class="pub-title">Spectroscopic Anomaly Detection and Isotope Identification using Non-Negative Matrix Factorization and Application to AWE SIGMA Challenge Data</span><br />
+          S. Faaland, M.S. Bandstra, R.J. Cooper, <span class="me">A.C. Jones</span>, Y.S. Lai, B.J. Quiter<br />
+          9 October 2023, NuSec Annual Technical Workshop
+        </li>
+        <li>
+          <span class="pub-title">Achieving fast high-resolution 3D imaging by combining synchrotron x-ray microCT, advanced algorithms, and high performance data management</span><br />
+          D.Y. Parkinson, J.I. Pacold, M. Gross, T.D. McDougall, <span class="me">A.C. Jones</span>, J. Bows, I. Hamilton, D.E. Smiles, S. De Santis, A. Ratti, D.E. Pelt, J. Sethian, H. Barnard, J. Peterson, A. Ramirez-Hong, A. MacDowell, D.K. Shuh<br />
+          8 June 2018, SPIE, doi: <a href="https://doi.org/10.1117/12.2307272">10.1117/12.2307272</a>
+        </li>
+      </ul>
 
       <h2>Technical skills and experience</h2>
       <ul>
-        <li>Algorithm development (Python, Java, Robot Operating System).</li>
-        <li>Data science (NumPy, SciPy, Pandas).</li>
-        <li>Computer vision (TensorFlow + Keras, PyTorch): convolutional neural networks, transformer neural networks, generative adversarial networks.</li>
-        <li>Data visualization (Matplotlib, PyGame).</li>
-        <li>API design (AWS CDK).</li>
+        <li>Algorithm development (Python)</li>
+        <li>Data Science (NumPy, SciPy, Pandas, scikit-learn)</li>
+        <li>Computer vision (TensorFlow + Keras, PyTorch)
+          <ul>
+            <li>Convolutional Neural Networks</li>
+            <li>Transformer Neural Networks</li>
+            <li>Generative Adversarial Networks</li>
+          </ul>
+        </li>
+        <li>Data visualization (Matplotlib)</li>
+        <li>Statistical methods (Poisson likelihood-ratio tests, non-negative matrix factorization, injection-recovery studies, SHAP)</li>
+        <li>Astrophysics software (cosipy, MEGAlib, healpy)</li>
       </ul>
 
-      <h2>Internships</h2>
-
-      <div class="cv-role">
-        <h3>Divercity.io — Machine Learning Intern</h3>
-        <div class="role-meta">May 2020 – July 2020</div>
-        <ul>
-          <li>Used a wide ResNet (TensorFlow/Keras) to implement a gender/age/ethnicity classifier.</li>
-          <li>Used NLTK and SpaCy to implement a resume parser.</li>
-        </ul>
-      </div>
-
-      <div class="cv-role">
-        <h3>Lawrence Berkeley National Lab — Intern</h3>
-        <div class="role-meta">March 2017 – August 2017</div>
-        <ul>
-          <li>Algorithmically reconstructed data collected at the microtomographic beamline at the LBNL Advanced Light Source.</li>
-          <li>Created 3D visualizations of data using ORS Dragonfly and ImageJ.</li>
-        </ul>
-      </div>
-
-      <h2>Volunteer work</h2>
+      <h2>Outreach</h2>
       <div class="cv-role">
         <h3>Nuclear Science Day for Scouts — Career Panelist</h3>
         <div class="role-meta">2023, 2024</div>
         <ul>
-          <li>Annual event organized by LBNL, aimed at getting students in middle school and high school interested in careers in nuclear science.</li>
-          <li>Discussed my own career path with groups of students to encourage them to pursue a career in science.</li>
+          <li>Annual event organized by LBNL, aimed at getting students in middle school and high school interested in careers in nuclear science</li>
+          <li>Discussed my own career path with groups of students to encourage them to pursue a career in science</li>
         </ul>
       </div>
 
       <h2>Teaching experience</h2>
       <div class="cv-role">
         <h3>UC Berkeley Student Learning Center — Mathematics Tutor</h3>
-        <div class="role-meta">January 2018 – May 2020</div>
+        <div class="role-meta">Jan 2018 – May 2020</div>
         <ul>
-          <li>Tutored undergraduate linear algebra, abstract algebra, calculus, vector calculus, and real analysis.</li>
-          <li>Assistant instructor with the linear algebra (Math 54) adjunct course.</li>
-          <li>Participated in a weekly pedagogical seminar focused on effective teaching techniques and metacognition.</li>
-          <li>Promoted from Field Studies Tutor (academic credit) to Paid Tutor after two semesters.</li>
+          <li>Tutored undergraduate linear algebra, abstract algebra, calculus, vector calculus, and real analysis</li>
+          <li>Assistant instructor with the linear algebra (Math 54) adjunct course</li>
+          <li>Participated in a weekly pedagogical seminar focused on effective teaching techniques and metacognition</li>
+          <li>Promoted from Field Studies Tutor (academic credit) to Paid Tutor after 2 semesters</li>
         </ul>
       </div>
-
-      <h2>Publications and presentations</h2>
-      <p>The full list is on the <a href="publications.html">publications page</a>.</p>
     </div>
   </main>
 
