@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" />
   <title>COSI Data Challenge 4 — Chandler Jones</title>
   <meta name="description" content="Transient detection work on the COSI Data Challenge 4 dataset." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +39,7 @@
         <div class="placeholder">Figure 2 to add: spectra.</div>
       </figure>
       <figure>
-        <div class="placeholder">Figure 3 to add: waterfall plots (if they exist).</div>
+        <div class="placeholder">Figure 3 to add: waterfall plots.</div>
       </figure>
       <figure>
         <div class="placeholder">Figure 4 to add: gross count rate over time.</div>
@@ -51,7 +51,8 @@
       <h2>Gross count rate (median/MAD)</h2>
       <div class="placeholder">GCR: what the detector computes and how alarm windows are set.</div>
       <figure>
-        <div class="placeholder">Figure 6 to add: GCR alarm windows.</div>
+        <a href="../images/cosi/full/gcr-alarm-window.png"><img src="../images/cosi/gcr-alarm-window.png" loading="lazy" alt="GCR alarm window 3 of 12: gross count rate at all integration times around the alarm, and the incident spectrum at 8 s against the scaled mean." /></a>
+        <figcaption>Figure 6. <span class="placeholder">Caption.</span></figcaption>
       </figure>
       <figure>
         <div class="placeholder">Figure 7 to add: GCR alarm metric over time.</div>
@@ -63,7 +64,8 @@
       <h2>k-sigma</h2>
       <div class="placeholder">k-sigma: what the detector computes and how alarm windows are set.</div>
       <figure>
-        <div class="placeholder">Figure 9 to add: k-sigma alarm windows.</div>
+        <a href="../images/cosi/full/ksigma-alarm-window.png"><img src="../images/cosi/ksigma-alarm-window.png" loading="lazy" alt="k-sigma alarm window 8 of 13: k-sigma metric (negative log survival) at all integration times, and the incident spectrum at 8 s against the scaled mean." /></a>
+        <figcaption>Figure 9. <span class="placeholder">Caption.</span></figcaption>
       </figure>
       <figure>
         <div class="placeholder">Figure 10 to add: k-sigma alarm metric over time.</div>
@@ -75,28 +77,60 @@
       <h2>Results</h2>
       <div class="placeholder">Alarms found by each method, and the false-alarm rate.</div>
       <figure>
-        <div class="placeholder">Figure 12 to add: alarms found by each method.</div>
+        <a href="../images/cosi/full/per-transient-week1.png"><img src="../images/cosi/per-transient-week1.png" loading="lazy" alt="Week 1: blind detection significance per transient for GCR and k-sigma, with the 5 sigma line." /></a>
+        <figcaption>Figure 12. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/per-transient-3month.png"><img src="../images/cosi/per-transient-3month.png" loading="lazy" alt="Full three months: blind detection significance per transient for GCR and k-sigma." /></a>
+        <figcaption>Figure 13. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="fig-pair">
+          <a href="../images/cosi/full/roc-gcr-week1.png"><img src="../images/cosi/roc-gcr-week1.png" loading="lazy" alt="Week 1 gross-counts detection ROC by integration time, with median plus 5 sigma operating points." /></a>
+          <a href="../images/cosi/full/roc-ksigma-week1.png"><img src="../images/cosi/roc-ksigma-week1.png" loading="lazy" alt="Week 1 k-sigma detection ROC by integration time, with analytic FAR-based operating points." /></a>
+        </div>
+        <figcaption>Figure 14. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="fig-pair">
+          <a href="../images/cosi/full/roc-gcr-3month.png"><img src="../images/cosi/roc-gcr-3month.png" loading="lazy" alt="Full-dataset gross-counts ROC for 18 transients by integration time, including 60 s." /></a>
+          <a href="../images/cosi/full/roc-ksigma-3month.png"><img src="../images/cosi/roc-ksigma-3month.png" loading="lazy" alt="Full-dataset k-sigma ROC for 18 transients by integration time, including 60 s." /></a>
+        </div>
+        <figcaption>Figure 15. <span class="placeholder">Caption.</span></figcaption>
       </figure>
       <figure>
         <a href="../images/cosi/full/retrodiction.png"><img src="../images/cosi/retrodiction.png" loading="lazy" alt="Detection outcome for the 18 catalogued DC4 transients against the injection-fitted turn-on curve, GCR and k-sigma, at one false alarm per day." /></a>
-        <figcaption>Figure 13. <span class="placeholder">Caption.</span></figcaption>
+        <figcaption>Figure 16. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/missed-bn081207680.png"><img src="../images/cosi/missed-bn081207680.png" loading="lazy" alt="GRB bn081207680, missed by both methods: gross count-rate light curve, blind-trigger significance, 60 s waterfall, and on-window spectrum." /></a>
+        <figcaption>Figure 17. <span class="placeholder">Caption.</span></figcaption>
       </figure>
 
       <h2>Localization</h2>
       <div class="placeholder">How alarm windows are back-projected and how well they localize.</div>
       <figure>
-        <div class="placeholder">Figure 14 to add: Mollweide views of back-projected alarm windows.</div>
+        <a href="../images/cosi/full/bp-bn080802386.png"><img src="../images/cosi/bp-bn080802386.png" loading="lazy" alt="Unweighted Compton back-projection of GRB bn080802386: truth versus fit, offset 0.8 degrees." /></a>
+        <figcaption>Figure 18. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/bp-bn090424592.png"><img src="../images/cosi/bp-bn090424592.png" loading="lazy" alt="Spectrum-weighted Compton back-projection of GRB bn090424592: truth versus fit, offset 0.5 degrees." /></a>
+        <figcaption>Figure 19. <span class="placeholder">Caption.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/bp-bn081207680.png"><img src="../images/cosi/bp-bn081207680.png" loading="lazy" alt="Spectrum-weighted Compton back-projection of the missed GRB bn081207680: truth versus fit, offset 0.9 degrees." /></a>
+        <figcaption>Figure 20. <span class="placeholder">Caption.</span></figcaption>
       </figure>
       <figure>
         <a href="../images/cosi/full/threshold-progression.png"><img src="../images/cosi/threshold-progression.png" loading="lazy" alt="The same 12 s GRB template at three strengths: count-rate light curves, Compton scatter directions, and ring back-projections with the localization peak." /></a>
-        <figcaption>Figure 15. <span class="placeholder">Caption.</span></figcaption>
+        <figcaption>Figure 21. <span class="placeholder">Caption.</span></figcaption>
       </figure>
 
       <h2>Preliminary spatiotemporal outputs</h2>
       <div class="placeholder">What the spatiotemporal search does and what is shown here.</div>
       <figure>
         <a href="../images/cosi/full/spatial-alarm.png"><img src="../images/cosi/spatial-alarm.png" loading="lazy" alt="Spatial alarm for GRB bn090424592 at 300 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel." /></a>
-        <figcaption>Figure 16. <span class="placeholder">Caption.</span></figcaption>
+        <figcaption>Figure 22. <span class="placeholder">Caption.</span></figcaption>
       </figure>
     </div>
   </main>

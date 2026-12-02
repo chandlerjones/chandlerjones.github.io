@@ -47,6 +47,8 @@ img, iframe { max-width: 100%; }
 /* Project pages */
 figure { margin: 1.5em 0; }
 figcaption { font-size: 0.9em; }
+.fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; }
+.fig-pair img { width: 100%; }
 
 /* Photography */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
