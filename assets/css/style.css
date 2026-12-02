@@ -1,5 +1,8 @@
 /* Plain white page, close to browser defaults. */
 
+:root { color-scheme: only light; }
+html { background: #fff; }
+
 body {
   background: #fff;
   color: #000;
