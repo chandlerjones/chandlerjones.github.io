@@ -57,6 +57,7 @@ figcaption { font-size: 0.9em; }
 
 /* Music */
 .music-block { margin-bottom: 1.5em; }
+.music-video { display: block; width: 100%; margin-bottom: 1.5em; }
 
 /* Content still to be written by hand */
 .placeholder { border: 1px dashed #999; padding: 0.5em; color: #666; margin: 1em 0; }
