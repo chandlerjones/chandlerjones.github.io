@@ -28,7 +28,15 @@
       <a class="back-link" href="../projects.html">← Projects</a>
 
       <h1>COSI Data Challenge 4</h1>
-      <!-- <div class="placeholder">Opening paragraph.</div> -->
+      <p>The fourth COSI Data Challenge (DC4) consists of several subsections focused on uncovering information about different phenomena through analysis of gamma radiation. This work focuses specifically on the Gamma-Ray Burst (GRB) section, where the goals as listed in DC4 are as follows:</p>
+      <ul>
+        <li>Localize GRBs and fit the spectra</li>
+        <li>Measure polarization (fraction and angle) of GRBs</li>
+        <li>Localize MGFs and fit the spectra</li>
+        <li>Measure the polarization (fraction and angle) of MGFs</li>
+        <li>Check if the magnetar short burst is detectable, and if detectable, localize and fit the spectrum</li>
+      </ul>
+      <p>The data provided by COSI for this section consist of listmode events described by energy, time, Compton scattering angle (φ), and event circle axis (ψ χ). GRBs can produce an excess of photon counts orders of magnitude above background and have broad spectral features. An example of one such event is shown in the figure below, where the gross count rate across a suite of integration times is shown on top, and the gamma spectrum of the event is plotted alongside the mean background spectrum on the bottom. Spectroscopic analysis is not required for the brightest events. For this reason, gross-count methods were tested first. Two such approaches were tested in this work: a simple gross-count analysis and k-sigma.</p>
 
       <!-- <h2>Raw data</h2> -->
       <!-- <div class="placeholder">What the DC4 data is and what the plots below show.</div> -->
@@ -49,11 +57,11 @@
       </figure> -->
 
       <h2>Gross count rate (median/MAD)</h2>
-      <!-- <div class="placeholder">GCR: what the detector computes and how alarm windows are set.</div> -->
       <figure>
         <a href="../images/cosi/full/gcr-alarm-window.png"><img src="../images/cosi/gcr-alarm-window.png" loading="lazy" alt="GCR alarm window 3 of 12: gross count rate at all integration times around the alarm, and the incident spectrum at 8 s against the scaled mean." /></a>
-        <!-- <figcaption>Figure 6. <span class="placeholder">Caption.</span></figcaption> -->
+        <figcaption>Integration times used in the gross-count plot (top) are 0.25, 0.5, 1.0, 2.0, 4.0, and 8.0 seconds. Spectra (bottom) are shown in a log-log plot. The mean background spectrum is binned in 2&nbsp;keV bins, and the GRB event spectrum is binned in 20&nbsp;keV bins.</figcaption>
       </figure>
+      <p>We histogram the count rate over the entire analysis period at various integration times to capture events on different timescales. In this work, integration times of 0.25, 0.5, 1.0, 2.0, 4.0, and 8.0 seconds were used. Once the histograms have been constructed, we flag periods of time where the observed gross count rate (GCR) exceeds 5 median absolute deviations (MAD) from the median GCR value. Because all photon interaction events are included in the histograms, source events are included in our background statistics. A mean-based threshold would be pulled up by these events, making them harder to detect at inference time. The median and MAD are robust to such outliers, so they were used instead.</p>
       <!-- <figure>
         <div class="placeholder">Figure 7 to add: GCR alarm metric over time.</div>
       </figure> -->
@@ -62,7 +70,7 @@
       </figure> -->
 
       <h2>k-sigma</h2>
-      <!-- <div class="placeholder">k-sigma: what the detector computes and how alarm windows are set.</div> -->
+      <p>We keep an exponentially weighted moving average of counts over time, integrated at the same rates as in the gross-count analysis, and use the negative log survival function as an alarm metric. This choice of metric allows us to set an alarm threshold as a function of desired false-alarm rate (FAR) for each algorithm instance (multiple instances are run in parallel at each integration time). K-sigma is an algorithm commonly used in ground-based and aerial gamma-ray source detection for nuclear safeguards and non-proliferation applications. The implementation used in this work is based on that found in the Radiological Anomaly Detection And Identification (RADAI) project in Berkeley Lab's Applied Nuclear Physics Program.</p>
       <figure>
         <a href="../images/cosi/full/ksigma-alarm-window.png"><img src="../images/cosi/ksigma-alarm-window.png" loading="lazy" alt="k-sigma alarm window 8 of 13: k-sigma metric (negative log survival) at all integration times, and the incident spectrum at 8 s against the scaled mean." /></a>
         <!-- <figcaption>Figure 9. <span class="placeholder">Caption.</span></figcaption> -->
@@ -75,7 +83,7 @@
       </figure> -->
 
       <h2>Results</h2>
-      <!-- <div class="placeholder">Alarms found by each method, and the false-alarm rate.</div> -->
+      <p>This section shows the results of both of the methods described above on the full 3-month COSI mock dataset. Alarm metric values for each method are plotted on a per-integration time basis. It should be noted that setting a detection threshold on raw alarm metric values without performing any statistical correction (e.g., Bonferroni) will yield many false detections. To help us illustrate the robustness of each method, we plot receiver operating characteristic (ROC) curves. This will help us find the point at which each method can operate at a reasonable FAR. Maintaining a desired FAR is critical for applications such as multi-messenger follow-up. If a secondary instrument is pointed at an area of the sky where COSI alarms, we want to be able to trust that there is a real chance that an event occurred there. Otherwise, telescope resources will be wasted and we risk missing real events elsewhere.</p>
       <figure>
         <a href="../images/cosi/full/per-transient-week1.png"><img src="../images/cosi/per-transient-week1.png" loading="lazy" alt="Week 1: blind detection significance per transient for GCR and k-sigma, with the 5 sigma line." /></a>
         <!-- <figcaption>Figure 12. <span class="placeholder">Caption.</span></figcaption> -->
