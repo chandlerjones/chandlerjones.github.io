@@ -28,7 +28,7 @@
       <a class="back-link" href="../projects.html">← Projects</a>
 
       <h1>COSI Data Challenge 4</h1>
-      <p>The fourth COSI Data Challenge (DC4) consists of several subsections focused on uncovering information about different phenomena through analysis of gamma radiation. This work focuses specifically on the Gamma-Ray Burst (GRB) section, where the goals as listed in DC4 are as follows:</p>
+      <p>The fourth <a href="https://github.com/cositools/cosi-data-challenges">COSI Data Challenge (DC4)</a> consists of several subsections focused on uncovering information about different phenomena through analysis of gamma radiation. This work focuses specifically on the Gamma-Ray Burst (GRB) section, where the goals as listed in DC4 are as follows:</p>
       <ul>
         <li>Localize GRBs and fit the spectra</li>
         <li>Measure polarization (fraction and angle) of GRBs</li>
@@ -80,7 +80,7 @@
       </figure> -->
 
       <h2>k-sigma</h2>
-      <p>We keep an exponentially weighted moving average of counts over time, integrated at the same rates as in the gross-count analysis, and use the negative log survival function as an alarm metric. This choice of metric allows us to set an alarm threshold as a function of desired false-alarm rate (FAR) for each algorithm instance (multiple instances are run in parallel at each integration time). K-sigma is an algorithm commonly used in ground-based and aerial gamma-ray source detection for nuclear safeguards and non-proliferation applications. The implementation used in this work is based on that found in the Radiological Anomaly Detection And Identification (RADAI) project in Berkeley Lab's Applied Nuclear Physics Program.</p>
+      <p>We keep an exponentially weighted moving average of counts over time, integrated at the same rates as in the gross-count analysis, and use the negative log survival function as an alarm metric. This choice of metric allows us to set an alarm threshold as a function of desired false-alarm rate (FAR) for each algorithm instance (multiple instances are run in parallel at each integration time). K-sigma is an algorithm commonly used in ground-based and aerial gamma-ray source detection for nuclear safeguards and non-proliferation applications. The implementation used in this work is based on that found in the <a href="https://gitlab.com/lbl-anp/radai/radai">Radiological Anomaly Detection And Identification (RADAI)</a> project in Berkeley Lab's Applied Nuclear Physics Program.</p>
       <figure>
         <a href="../images/cosi/full/ksigma-bn090424592.png"><img src="../images/cosi/ksigma-bn090424592.png" loading="lazy" alt="k-sigma detection of GRB bn090424592: k-sigma z at each integration time around T05 with the alarm window shaded, and the alarm-window spectrum against the scaled background." /></a>
       </figure>
@@ -112,10 +112,6 @@
         <li><strong>GRB bn170405777</strong>: ~73&nbsp;s, also longer than any of the windows considered in this study.</li>
         <li><strong>MgtBurst_bright_complex</strong>: the total number of counts detected from this event is less than the Poisson variance, so it is not detectable by these means.</li>
       </ul>
-      <figure>
-        <a href="../images/cosi/full/spatial-bn170405777.png"><img src="../images/cosi/spatial-bn170405777.png" loading="lazy" alt="Spatial alarm for GRB bn170405777 at 60 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel, with truth and fit marked." /></a>
-        <figcaption>GRB bn170405777 is detectable with methods that operate on longer timescales, shown here with a prototype spatiotemporal anomaly detector.</figcaption>
-      </figure>
       <p>The majority of events in the COSI dataset were very bright and relatively easy to detect, which does not give us a high degree of confidence in either of our methods at lower signal-to-noise ratio (SNR) values. In this study, we calculate SNR as s/√b, where s is the source counts and b is the background counts. To probe the low-SNR regime, we used MEGALib to inject additional simulated GRB events binomially downsampled at various rates. Both methods were tested at a FAR of one per live day (excluding SAA dead time). At this FAR, k-sigma reached a 50% probability of detection (PD50) at SNR&nbsp;=&nbsp;5.4, and GCR reached PD50 at SNR&nbsp;=&nbsp;6.2.</p>
       <figure>
         <a href="../images/cosi/full/injection-roc-by-strength.png"><img src="../images/cosi/injection-roc-by-strength.png" loading="lazy" alt="Injection-study ROC curves for GCR and k-sigma, binned by burst strength rho, detection efficiency versus false-alarm fraction per targeted trial, with efficiency at one false alarm per day marked." /></a>
@@ -144,6 +140,14 @@
       <figure>
         <a href="../images/cosi/full/spatial-bn090424592.png"><img src="../images/cosi/spatial-bn090424592.png" loading="lazy" alt="Spatial alarm for GRB bn090424592 at 120 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel, with truth and fit marked." /></a>
       </figure>
+      <figure>
+        <a href="../images/cosi/full/spatial-bn170405777.png"><img src="../images/cosi/spatial-bn170405777.png" loading="lazy" alt="Spatial alarm for GRB bn170405777 at 60 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel, with truth and fit marked." /></a>
+        <figcaption>GRB bn170405777 is detectable with methods that operate on longer timescales, shown here with a prototype spatiotemporal anomaly detector.</figcaption>
+      </figure>
+
+      <h2>Future work</h2>
+      <p>Events in the Compton Data Space (CDS) lend themselves well to tokenization, making a transformer-based neural network architecture a natural extension of the work that has already been done in this and other studies in gamma-ray transient detection and localization. I am currently developing such an approach and benchmarking it against the classical methods described above as well as against existing convolutional models [<a href="https://arxiv.org/abs/2105.08841">1</a>, <a href="https://arxiv.org/abs/2408.13598">2</a>].</p>
+      <p>In keeping with the remaining goals of the GRB section of DC4, polarization studies should also be carried out to gain insight into the magnetic fields of the event progenitors.</p>
     </div>
   </main>
 
