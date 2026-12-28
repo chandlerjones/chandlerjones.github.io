@@ -58,10 +58,20 @@
 
       <h2>Gross count rate (median/MAD)</h2>
       <figure>
-        <a href="../images/cosi/full/gcr-alarm-window.png"><img src="../images/cosi/gcr-alarm-window.png" loading="lazy" alt="GCR alarm window 3 of 12: gross count rate at all integration times around the alarm, and the incident spectrum at 8 s against the scaled mean." /></a>
+        <a href="../images/cosi/full/gcr-bn090424592.png"><img src="../images/cosi/gcr-bn090424592.png" loading="lazy" alt="GCR detection of GRB bn090424592: significance in MAD units at each integration time around T05 with the alarm window shaded, and the alarm-window spectrum against the scaled background." /></a>
         <figcaption>Integration times used in the gross-count plot (top) are 0.25, 0.5, 1.0, 2.0, 4.0, and 8.0 seconds. Spectra (bottom) are shown in a log-log plot. The mean background spectrum is binned in 2&nbsp;keV bins, and the GRB event spectrum is binned in 20&nbsp;keV bins.</figcaption>
       </figure>
       <p>We histogram the count rate over the entire analysis period at various integration times to capture events on different timescales. In this work, integration times of 0.25, 0.5, 1.0, 2.0, 4.0, and 8.0 seconds were used. Once the histograms have been constructed, we flag periods of time where the observed gross count rate (GCR) exceeds 5 median absolute deviations (MAD) from the median GCR value. Because all photon interaction events are included in the histograms, source events are included in our background statistics. A mean-based threshold would be pulled up by these events, making them harder to detect at inference time. The median and MAD are robust to such outliers, so they were used instead.</p>
+      <figure>
+        <a href="../images/cosi/full/gcr-bn080802386.png"><img src="../images/cosi/gcr-bn080802386.png" loading="lazy" alt="GCR detection of GRB bn080802386: significance in MAD units at each integration time around T05, and the alarm-window spectrum against the scaled background." /></a>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/gcr-mgf070201.png"><img src="../images/cosi/gcr-mgf070201.png" loading="lazy" alt="GCR detection of magnetar giant flare MGF 070201: significance in MAD units at each integration time around T05, and the alarm-window spectrum against the scaled background." /></a>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/roc-gcr.png"><img src="../images/cosi/roc-gcr.png" loading="lazy" alt="GCR ROC: detection fraction of 18 transients versus false-alarm rate per day, one curve per integration time, with the 5 MAD operating points marked." /></a>
+        <figcaption>The 5&nbsp;MAD threshold is marked with a point of the corresponding color, showing the actual detection rate and FAR when it is used as a fixed threshold.</figcaption>
+      </figure>
       <!-- <figure>
         <div class="placeholder">Figure 7 to add: GCR alarm metric over time.</div>
       </figure> -->
@@ -72,8 +82,16 @@
       <h2>k-sigma</h2>
       <p>We keep an exponentially weighted moving average of counts over time, integrated at the same rates as in the gross-count analysis, and use the negative log survival function as an alarm metric. This choice of metric allows us to set an alarm threshold as a function of desired false-alarm rate (FAR) for each algorithm instance (multiple instances are run in parallel at each integration time). K-sigma is an algorithm commonly used in ground-based and aerial gamma-ray source detection for nuclear safeguards and non-proliferation applications. The implementation used in this work is based on that found in the Radiological Anomaly Detection And Identification (RADAI) project in Berkeley Lab's Applied Nuclear Physics Program.</p>
       <figure>
-        <a href="../images/cosi/full/ksigma-alarm-window.png"><img src="../images/cosi/ksigma-alarm-window.png" loading="lazy" alt="k-sigma alarm window 8 of 13: k-sigma metric (negative log survival) at all integration times, and the incident spectrum at 8 s against the scaled mean." /></a>
-        <!-- <figcaption>Figure 9. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/ksigma-bn090424592.png"><img src="../images/cosi/ksigma-bn090424592.png" loading="lazy" alt="k-sigma detection of GRB bn090424592: k-sigma z at each integration time around T05 with the alarm window shaded, and the alarm-window spectrum against the scaled background." /></a>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/ksigma-bn080802386.png"><img src="../images/cosi/ksigma-bn080802386.png" loading="lazy" alt="k-sigma detection of GRB bn080802386: k-sigma z at each integration time around T05, and the alarm-window spectrum against the scaled background." /></a>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/ksigma-mgf070201.png"><img src="../images/cosi/ksigma-mgf070201.png" loading="lazy" alt="k-sigma detection of magnetar giant flare MGF 070201: k-sigma z at each integration time around T05, and the alarm-window spectrum against the scaled background." /></a>
+      </figure>
+      <figure>
+        <a href="../images/cosi/full/roc-ksigma.png"><img src="../images/cosi/roc-ksigma.png" loading="lazy" alt="k-sigma ROC: detection fraction of 18 transients versus false-alarm rate per day, one curve per integration time." /></a>
       </figure>
       <!-- <figure>
         <div class="placeholder">Figure 10 to add: k-sigma alarm metric over time.</div>
@@ -85,60 +103,46 @@
       <h2>Results</h2>
       <p>This section shows the results of both of the methods described above on the full 3-month COSI mock dataset. Alarm metric values for each method are plotted on a per-integration time basis. It should be noted that setting a detection threshold on raw alarm metric values without performing any statistical correction (e.g., Bonferroni) will yield many false detections. To help us illustrate the robustness of each method, we plot receiver operating characteristic (ROC) curves. This will help us find the point at which each method can operate at a reasonable FAR. Maintaining a desired FAR is critical for applications such as multi-messenger follow-up. If a secondary instrument is pointed at an area of the sky where COSI alarms, we want to be able to trust that there is a real chance that an event occurred there. Otherwise, telescope resources will be wasted and we risk missing real events elsewhere.</p>
       <figure>
-        <a href="../images/cosi/full/per-transient-week1.png"><img src="../images/cosi/per-transient-week1.png" loading="lazy" alt="Week 1: blind detection significance per transient for GCR and k-sigma, with the 5 sigma line." /></a>
-        <!-- <figcaption>Figure 12. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/roc-comparison.png"><img src="../images/cosi/roc-comparison.png" loading="lazy" alt="ROC curves for GCR (median/MAD) and EWMA k-sigma side by side, one curve per integration time, with a dashed line at one false alarm per day." /></a>
+        <figcaption>ROC curves for both methods on shared axes. The dashed line marks a FAR of one per day.</figcaption>
+      </figure>
+      <p>Both methods were able to detect 15 of the 18 transients in the dataset. The transients that were missed were the following:</p>
+      <ul>
+        <li><strong>GRB bn081207680</strong>: ~53&nbsp;s, too long and diffuse for any of the timescales used for GCR or k-sigma.</li>
+        <li><strong>GRB bn170405777</strong>: ~73&nbsp;s, also longer than any of the windows considered in this study.</li>
+        <li><strong>MgtBurst_bright_complex</strong>: the total number of counts detected from this event is less than the Poisson variance, so it is not detectable by these means.</li>
+      </ul>
+      <figure>
+        <a href="../images/cosi/full/spatial-bn170405777.png"><img src="../images/cosi/spatial-bn170405777.png" loading="lazy" alt="Spatial alarm for GRB bn170405777 at 60 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel, with truth and fit marked." /></a>
+        <figcaption>GRB bn170405777 is detectable with methods that operate on longer timescales, shown here with a prototype spatiotemporal anomaly detector.</figcaption>
+      </figure>
+      <p>The majority of events in the COSI dataset were very bright and relatively easy to detect, which does not give us a high degree of confidence in either of our methods at lower signal-to-noise ratio (SNR) values. In this study, we calculate SNR as s/√b, where s is the source counts and b is the background counts. To probe the low-SNR regime, we used MEGALib to inject additional simulated GRB events binomially downsampled at various rates. Both methods were tested at a FAR of one per live day (excluding SAA dead time). At this FAR, k-sigma reached a 50% probability of detection (PD50) at SNR&nbsp;=&nbsp;5.4, and GCR reached PD50 at SNR&nbsp;=&nbsp;6.2.</p>
+      <figure>
+        <a href="../images/cosi/full/injection-roc-by-strength.png"><img src="../images/cosi/injection-roc-by-strength.png" loading="lazy" alt="Injection-study ROC curves for GCR and k-sigma, binned by burst strength rho, detection efficiency versus false-alarm fraction per targeted trial, with efficiency at one false alarm per day marked." /></a>
       </figure>
       <figure>
-        <a href="../images/cosi/full/per-transient-3month.png"><img src="../images/cosi/per-transient-3month.png" loading="lazy" alt="Full three months: blind detection significance per transient for GCR and k-sigma." /></a>
-        <!-- <figcaption>Figure 13. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/injection-detected-vs-missed.png"><img src="../images/cosi/injection-detected-vs-missed.png" loading="lazy" alt="Histograms of detected and missed injections by strength rho at one false alarm per day: GCR detects 400 of 880 with rho50 of 6.2, k-sigma detects 432 of 880 with rho50 of 5.4." /></a>
       </figure>
       <figure>
-        <div class="fig-pair">
-          <a href="../images/cosi/full/roc-gcr-week1.png"><img src="../images/cosi/roc-gcr-week1.png" loading="lazy" alt="Week 1 gross-counts detection ROC by integration time, with median plus 5 sigma operating points." /></a>
-          <a href="../images/cosi/full/roc-ksigma-week1.png"><img src="../images/cosi/roc-ksigma-week1.png" loading="lazy" alt="Week 1 k-sigma detection ROC by integration time, with analytic FAR-based operating points." /></a>
-        </div>
-        <!-- <figcaption>Figure 14. <span class="placeholder">Caption.</span></figcaption> -->
-      </figure>
-      <figure>
-        <div class="fig-pair">
-          <a href="../images/cosi/full/roc-gcr-3month.png"><img src="../images/cosi/roc-gcr-3month.png" loading="lazy" alt="Full-dataset gross-counts ROC for 18 transients by integration time, including 60 s." /></a>
-          <a href="../images/cosi/full/roc-ksigma-3month.png"><img src="../images/cosi/roc-ksigma-3month.png" loading="lazy" alt="Full-dataset k-sigma ROC for 18 transients by integration time, including 60 s." /></a>
-        </div>
-        <!-- <figcaption>Figure 15. <span class="placeholder">Caption.</span></figcaption> -->
-      </figure>
-      <figure>
-        <a href="../images/cosi/full/retrodiction.png"><img src="../images/cosi/retrodiction.png" loading="lazy" alt="Detection outcome for the 18 catalogued DC4 transients against the injection-fitted turn-on curve, GCR and k-sigma, at one false alarm per day." /></a>
-        <!-- <figcaption>Figure 16. <span class="placeholder">Caption.</span></figcaption> -->
-      </figure>
-      <figure>
-        <a href="../images/cosi/full/missed-bn081207680.png"><img src="../images/cosi/missed-bn081207680.png" loading="lazy" alt="GRB bn081207680, missed by both methods: gross count-rate light curve, blind-trigger significance, 60 s waterfall, and on-window spectrum." /></a>
-        <!-- <figcaption>Figure 17. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/injection-efficiency.png"><img src="../images/cosi/injection-efficiency.png" loading="lazy" alt="Detection efficiency versus rho at one false alarm per live day for 880 held-out injections, with fitted turn-on curves for GCR (rho50 6.2) and k-sigma with and without the gap term (rho50 5.4 and 5.6)." /></a>
       </figure>
 
       <h2>Localization</h2>
-      <!-- <div class="placeholder">How alarm windows are back-projected and how well they localize.</div> -->
+      <p>Events that fell in each algorithm's alarm windows were localized with unweighted simple Compton back-projection (CBP). When multiple integration-time instances alarmed, a matched-filter approach was used to choose the best one. CBP was also run on false alarms to help understand why they triggered. In the maps below, the ground truth is marked with ×, and the prediction is marked with +.</p>
       <figure>
-        <a href="../images/cosi/full/bp-bn080802386.png"><img src="../images/cosi/bp-bn080802386.png" loading="lazy" alt="Unweighted Compton back-projection of GRB bn080802386: truth versus fit, offset 0.8 degrees." /></a>
-        <!-- <figcaption>Figure 18. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/cbp-bn090424592.png"><img src="../images/cosi/cbp-bn090424592.png" loading="lazy" alt="Back-projection sky map of GRB bn090424592 from the 4 s alarm, with a zoom on the truth position; truth and prediction nearly coincide." /></a>
       </figure>
       <figure>
-        <a href="../images/cosi/full/bp-bn090424592.png"><img src="../images/cosi/bp-bn090424592.png" loading="lazy" alt="Spectrum-weighted Compton back-projection of GRB bn090424592: truth versus fit, offset 0.5 degrees." /></a>
-        <!-- <figcaption>Figure 19. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/cbp-bn080802386.png"><img src="../images/cosi/cbp-bn080802386.png" loading="lazy" alt="Back-projection sky map of GRB bn080802386 from the 0.5 s alarm, with a zoom on the truth position; truth and prediction nearly coincide." /></a>
       </figure>
       <figure>
-        <a href="../images/cosi/full/bp-bn081207680.png"><img src="../images/cosi/bp-bn081207680.png" loading="lazy" alt="Spectrum-weighted Compton back-projection of the missed GRB bn081207680: truth versus fit, offset 0.9 degrees." /></a>
-        <!-- <figcaption>Figure 20. <span class="placeholder">Caption.</span></figcaption> -->
-      </figure>
-      <figure>
-        <a href="../images/cosi/full/threshold-progression.png"><img src="../images/cosi/threshold-progression.png" loading="lazy" alt="The same 12 s GRB template at three strengths: count-rate light curves, Compton scatter directions, and ring back-projections with the localization peak." /></a>
-        <!-- <figcaption>Figure 21. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/cbp-mgf070201.png"><img src="../images/cosi/cbp-mgf070201.png" loading="lazy" alt="Back-projection sky map of magnetar giant flare MGF 070201 from the 0.5 s alarm, with a zoom on the truth position; truth and prediction nearly coincide." /></a>
       </figure>
 
       <h2>Preliminary spatiotemporal outputs</h2>
-      <!-- <div class="placeholder">What the spatiotemporal search does and what is shown here.</div> -->
+      <p>Below SNR&nbsp;≈&nbsp;3, these simple counting methods are unable to detect much of anything. To make greater use of the information provided by the COSI dataset, a spatiotemporal approach to event detection is being developed. In this method, the sky is discretized into spatial bins and photon events are backprojected into the sky view. We then record the mean and variance of the background events in each spatial bin and alarm when individual pixels' significance values exceed 5 sigma (or another predetermined threshold). An early prototype of this method was applied to the 18 transients in the original COSI dataset, and the statistical significance of the faint MGF increased to over 4 sigma. This suggests that, with further refinement, the event may be recoverable. An example output of the spatiotemporal approach in Mollweide view is shown in the figure below.</p>
       <figure>
-        <a href="../images/cosi/full/spatial-alarm.png"><img src="../images/cosi/spatial-alarm.png" loading="lazy" alt="Spatial alarm for GRB bn090424592 at 300 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel." /></a>
-        <!-- <figcaption>Figure 22. <span class="placeholder">Caption.</span></figcaption> -->
+        <a href="../images/cosi/full/spatial-bn090424592.png"><img src="../images/cosi/spatial-bn090424592.png" loading="lazy" alt="Spatial alarm for GRB bn090424592 at 120 s: standardised z map, raw back-projected weight, and zoom on the alarm pixel, with truth and fit marked." /></a>
       </figure>
     </div>
   </main>
